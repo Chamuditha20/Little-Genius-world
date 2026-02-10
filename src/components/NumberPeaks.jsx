@@ -161,7 +161,7 @@ const NumberPeaks = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#29b6f6] to-[#e1f5fe] overflow-hidden relative font-comic">
+    <div className="min-h-screen bg-gradient-to-b from-[#29b6f6] to-[#e1f5fe] overflow-hidden relative font-sans">
         {/* Background Mountains */}
         <div className="absolute bottom-0 w-full h-1/2 bg-white rounded-t-[50%] scale-150 translate-y-20 opacity-90" />
         <div className="absolute bottom-0 left-0 w-full h-1/3 bg-[#f0f9ff] rounded-t-[30%] scale-125 translate-y-10" />
@@ -169,7 +169,7 @@ const NumberPeaks = () => {
         {/* Navigation */}
         <button 
             onClick={() => navigate('/')}
-            className="absolute top-6 left-6 z-50 bg-white/50 backdrop-blur-md py-3 px-6 rounded-3xl hover:bg-white text-slate-700 font-black text-xl flex items-center gap-3 transition-all shadow-sm border-2 border-white/50 hover:scale-105 active:scale-95"
+            className="absolute top-6 left-6 z-50 bg-white/50 backdrop-blur-md py-3 px-6 rounded-3xl hover:bg-white text-slate-700 font-black text-xl flex items-center gap-3 transition-all shadow-sm border-2 border-white/50 btn-push"
         >
             <ArrowLeft size={28} strokeWidth={3} />
             <span>Map</span>
@@ -241,7 +241,7 @@ const NumberPeaks = () => {
                         <p className="text-lg text-slate-500 mb-8 font-bold">Answer 5 sums to reach the top!</p>
                         <button 
                             onClick={() => setGameState('playing')}
-                            className="bg-sky-500 text-white text-2xl font-black py-4 px-12 rounded-full shadow-[0_6px_0_#0284c7] active:shadow-none active:translate-y-[6px] hover:scale-105 transition-all w-full"
+                            className="bg-sky-500 text-white text-2xl font-black py-4 px-12 rounded-full shadow-[0_6px_0_#0284c7] btn-push w-full"
                         >
                             Start Climbing!
                         </button>
@@ -266,18 +266,16 @@ const NumberPeaks = () => {
                         {/* Options Grid */}
                         <div className="flex flex-wrap justify-center gap-6 w-full max-w-lg px-4">
                             {question.options.map((opt, idx) => (
-                                <motion.button
+                                <button
                                     key={idx}
-                                    whileHover={!isAnswering ? { scale: 1.05 } : {}}
-                                    whileTap={!isAnswering ? { scale: 0.95 } : {}}
                                     onClick={() => handleAnswer(opt)}
                                     disabled={isAnswering}
-                                    className={`bg-white text-4xl font-black text-sky-500 py-6 px-10 rounded-2xl shadow-[0_6px_0_#cbd5e1] border-2 border-slate-100 transition-colors min-w-[140px] ${
-                                        isAnswering ? 'opacity-90 cursor-default' : 'hover:bg-sky-50 cursor-pointer'
+                                    className={`bg-white text-4xl font-black text-sky-500 py-6 px-10 rounded-2xl shadow-[0_6px_0_#cbd5e1] border-2 border-slate-100 transition-all min-w-[140px] btn-push ${
+                                        isAnswering ? 'opacity-90 cursor-default' : 'hover:bg-sky-50'
                                     }`}
                                 >
                                     {opt}
-                                </motion.button>
+                                </button>
                             ))}
                         </div>
                     </div>
@@ -299,7 +297,7 @@ const NumberPeaks = () => {
                         <div className="flex flex-col gap-4">
                             <button 
                                 onClick={restartGame}
-                                className="flex items-center justify-center gap-3 bg-sky-500 text-white text-xl font-black py-4 px-8 rounded-full shadow-[0_6px_0_#0284c7] active:shadow-none active:translate-y-[6px] hover:brightness-110 transition-all"
+                                className="flex items-center justify-center gap-3 bg-sky-500 text-white text-xl font-black py-4 px-8 rounded-full shadow-[0_6px_0_#0284c7] btn-push"
                             >
                                 <RefreshCw size={24} strokeWidth={3} />
                                 Play Again

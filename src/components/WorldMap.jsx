@@ -7,6 +7,40 @@ import { useNavigate } from 'react-router-dom';
 
 const WorldMap = () => {
     const navigate = useNavigate();
+    const [streak, setStreak] = React.useState(0);
+    const [showStreakAnim, setShowStreakAnim] = React.useState(false);
+
+    React.useEffect(() => {
+        const checkStreak = () => {
+            const today = new Date().toISOString().split('T')[0];
+            const lastLogin = localStorage.getItem('lastLoginDate');
+            const currentStreak = parseInt(localStorage.getItem('dailyStreak') || '0');
+
+            if (lastLogin === today) {
+                setStreak(currentStreak);
+                return;
+            }
+
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            const yesterdayStr = yesterday.toISOString().split('T')[0];
+
+            let newStreak = 1;
+            if (lastLogin === yesterdayStr) {
+                newStreak = currentStreak + 1;
+            }
+
+            setStreak(newStreak);
+            localStorage.setItem('dailyStreak', newStreak.toString());
+            localStorage.setItem('lastLoginDate', today);
+            
+            // Trigger animation for new day login
+            setShowStreakAnim(true);
+            setTimeout(() => setShowStreakAnim(false), 3000);
+        };
+
+        checkStreak();
+    }, []);
 
     const handleWorldClick = (world) => {
         if (world.path) {
@@ -81,10 +115,53 @@ const WorldMap = () => {
                 ))}
             </div>
 
+            {/* Daily Streak Counter */}
+            <div className="absolute top-6 left-6 z-50 bg-white/90 backdrop-blur-sm p-3 rounded-full shadow-lg border-4 border-orange-400 flex items-center gap-2">
+                <span className="text-3xl animate-pulse">🔥</span>
+                <div className="flex flex-col leading-none">
+                    <span className="font-black text-orange-600 text-xl">{streak}</span>
+                    <span className="text-[0.6rem] font-bold text-orange-400 uppercase tracking-wider">Day Streak</span>
+                </div>
+            </div>
+
+            {/* Streak Animation Overlay */}
+            {showStreakAnim && (
+                <div className="absolute inset-0 flex items-center justify-center z-[100] pointer-events-none">
+                    <motion.div 
+                        initial={{ scale: 0, opacity: 0 }}
+                        animate={{ scale: [1, 1.2, 1], opacity: 1, rotate: [0, -10, 10, 0] }}
+                        exit={{ opacity: 0 }}
+                        className="bg-orange-500 text-white p-8 rounded-3xl shadow-2xl flex flex-col items-center border-4 border-yellow-300"
+                    >
+                        <div className="text-8xl mb-4">🔥</div>
+                        <h2 className="text-4xl font-black">Streak Up!</h2>
+                        <p className="text-2xl font-bold">{streak} Days in a row!</p>
+                    </motion.div>
+                </div>
+            )}
+
             {/* Decorative Props */}
             <div className="absolute bottom-10 left-10 text-5xl z-10">🌲</div>
             <div className="absolute bottom-20 right-10 text-5xl z-10">🍄</div>
             <div className="absolute bottom-32 left-1/4 text-4xl z-10 opacity-80">🌻</div>
+
+            {/* Avatar Studio Button */}
+            <button
+                onClick={() => navigate('/avatar-studio')}
+                className="absolute top-6 right-6 z-50 bg-white p-3 rounded-full shadow-lg border-4 border-rose-300 btn-push transition-all"
+                title="Avatar Studio"
+            >
+                <div className="text-3xl">🧢</div>
+            </button>
+
+            {/* Parent Dashboard Button */}
+            <button
+                onClick={() => navigate('/parent-dashboard')}
+                className="absolute top-6 right-24 z-50 bg-white p-3 rounded-full shadow-lg border-4 border-slate-300 btn-push transition-all w-16 h-16 flex items-center justify-center"
+                title="Parents Area"
+            >
+                <div className="text-2xl">⚙️</div>
+            </button>
         </div>
     );
 };
