@@ -1,0 +1,15 @@
+
+> temp-app@0.0.0 lint
+> eslint .
+
+
+C:\Users\skyline\Desktop\test\Little-Genius-world\src\components\WorldMap.jsx
+  4:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                     no-unused-vars
+  7:11  error  'handleWorldClick' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\skyline\Desktop\test\Little-Genius-world\src\components\WorldNode.jsx
+  3:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+✖ 3 problems (3 errors, 0 warnings)
+
+
