@@ -53,7 +53,7 @@ export const worlds = [
     id: 'logic',
     name: 'Logic Island',
     type: 'logic',
-    status: 'locked',
+    status: 'unlocked',
     color: 'bg-slate-300',
     borderColor: 'border-slate-500',
     textColor: 'text-slate-600',

@@ -8,32 +8,62 @@ const QUESTIONS = [
   { 
     id: 1, 
     sentence: "The cat sat on the ______.", 
-    options: ["mat", "bat", "hat"], 
+    options: ["bat", "mat", "hat"], 
     answer: "mat" 
   },
   { 
     id: 2, 
     sentence: "I like to ______ apples.", 
-    options: ["eat", "fly", "run"], 
+    options: ["fly", "eat", "run"], 
     answer: "eat" 
   },
   { 
     id: 3, 
     sentence: "The ______ shines in the sky.", 
-    options: ["sun", "bun", "fun"], 
+    options: ["bun", "fun", "sun"], 
     answer: "sun" 
   },
   { 
     id: 4, 
     sentence: "A dog can ______ very fast.", 
-    options: ["run", "sing", "read"], 
+    options: ["read", "run", "sing"], 
     answer: "run" 
   },
   { 
     id: 5, 
     sentence: "Determined ______ win the race.", 
-    options: ["to", "too", "two"], 
+    options: ["to", "two", "too"], 
     answer: "to" 
+  },
+  {
+    id: 6,
+    sentence: "Birds ______ in the sky.",
+    options: ["swim", "fly", "walk"],
+    answer: "fly"
+  },
+  {
+    id: 7,
+    sentence: "Fish live in the ______.",
+    options: ["air", "water", "sand"],
+    answer: "water"
+  },
+  {
+    id: 8,
+    sentence: "I ______ my hands with soap.",
+    options: ["watch", "wish", "wash"],
+    answer: "wash"
+  },
+  {
+    id: 9, 
+    sentence: "The grass is ______.",
+    options: ["red", "green", "blue"],
+    answer: "green"
+  },
+  {
+    id: 10,
+    sentence: "I sleep in a ______.",
+    options: ["fed", "bed", "red"],
+    answer: "bed"
   }
 ];
 
